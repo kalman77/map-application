@@ -1,0 +1,49 @@
+# ---------------------------------------------------------------
+# OS and editors
+# ---------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vs/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*.suo
+*.user
+
+# ---------------------------------------------------------------
+# .NET (server/)
+# ---------------------------------------------------------------
+bin/
+obj/
+TestResults/
+*.trx
+coverage/
+*.coverage
+*.coveragexml
+
+# ---------------------------------------------------------------
+# Node / Vite (client/)
+# ---------------------------------------------------------------
+node_modules/
+dist/
+dist-ssr/
+*.local
+.eslintcache
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------------------------------------------------------------
+# Local configuration and secrets
+# ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
