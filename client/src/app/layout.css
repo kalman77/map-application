@@ -1,0 +1,73 @@
+/*
+ * Components are styled by the PrimeReact Lara theme. This file holds only the page layout
+ * and the map-specific pieces the theme does not cover.
+ */
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: var(--font-family); background: var(--surface-ground); color: var(--text-color); }
+
+/* ---------- Layout: resizable split, map left, three panels stacked right ---------- */
+.app.p-splitter { height: 100%; border: 0; border-radius: 0; background: transparent; padding: 12px; box-sizing: border-box; }
+.app__map { min-width: 0; overflow: hidden; }
+.app__sidebar { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: auto; padding-left: 4px; }
+.app .p-splitter-gutter { background: transparent; }
+.app .p-splitter-gutter-handle { background: var(--surface-400); border-radius: 4px; height: 48px; }
+.app .p-splitter-gutter:hover .p-splitter-gutter-handle { background: var(--primary-color); }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
+.panel-status { margin: 10px 0 0; color: var(--text-color-secondary); font-size: 0.85rem; }
+
+/* Map Data grows to fill the column; its table scrolls inside it. */
+.panel-grow { flex: 1; min-height: 240px; display: flex; flex-direction: column; }
+.panel-grow > .p-panel { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.panel-grow .p-toggleable-content,
+.panel-grow .p-panel-content { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.map-data-table { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.map-data-table .p-datatable { flex: 1; min-height: 0; }
+.map-data-table .p-datatable-tbody > tr { cursor: pointer; }
+.map-data-table .p-datatable { font-size: 0.875rem; }
+.map-data-table .p-datatable-thead > tr > th,
+.map-data-table .p-datatable-tbody > tr > td { padding: 0.4rem 0.5rem; white-space: nowrap; }
+.map-data-table .p-row-toggler { width: 1.75rem; height: 1.75rem; }
+
+.object-cell { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.object-cell__tag { font-size: 0.7rem; }
+.vertex-table { width: 100%; font-size: 0.8rem; color: var(--text-color-secondary); border-collapse: collapse; }
+.vertex-table td { padding: 2px 8px; }
+.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+
+/* ---------- Symbols ---------- */
+.symbol-icon { flex: none; fill: currentColor; vertical-align: middle; }
+.symbol-option { display: inline-flex; align-items: center; gap: 10px; }
+.objects-panel__symbols { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.symbol-palette-picker { width: 100%; }
+.symbol-palette { display: flex; flex-wrap: wrap; }
+.symbol-palette .p-button { padding: 0.4rem 0.6rem; }
+.symbol-palette__item { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; }
+
+/* ---------- Map ---------- */
+.map-view { position: relative; height: 100%; border-radius: var(--border-radius); overflow: hidden; border: 1px solid var(--surface-border); }
+.map-view__map { height: 100%; width: 100%; }
+.map-view--drawingPolygon .leaflet-container,
+.map-view--placingObject .leaflet-container { cursor: crosshair; }
+
+.mode-hint {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 1000;
+  background: rgb(15 23 42 / 0.85); color: #fff; padding: 6px 12px; border-radius: 999px;
+  font-size: 13px; pointer-events: none; white-space: nowrap;
+}
+.mode-hint kbd { background: rgb(255 255 255 / 0.2); border-radius: 4px; padding: 0 4px; font-family: inherit; }
+
+.map-icon--draft { opacity: 0.6; }
+.map-icon--selected { filter: drop-shadow(0 0 4px #dc2626) drop-shadow(0 0 2px #dc2626); }
+.jeep-icon, .icon-pin-wrapper { background: none; border: none; }
+.jeep-icon svg { display: block; }
+
+/* Library icons: a teardrop pin, tip at the bottom centre, icon upright inside. */
+.icon-pin {
+  width: 34px; height: 34px; box-sizing: border-box;
+  border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  background: var(--primary-color); border: 2px solid #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  display: flex; align-items: center; justify-content: center;
+}
+.icon-pin svg { width: 20px; height: 20px; fill: #fff; transform: rotate(45deg); }
+.map-icon--selected .icon-pin { background: #dc2626; }
